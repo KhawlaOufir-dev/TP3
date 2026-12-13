@@ -1,4 +1,3 @@
-
 class Employe:
     def __init__(self, nom, salaire_base):
         self.nom = nom
@@ -30,30 +29,52 @@ class Developpeur(Employe):
         return self.salaire_base + bonus
 
 
-# Programme principal et tests
 if __name__ == "__main__":
+    # Tests automatises integres : constructeurs, attributs, heritage,
+    # methodes redefinies, polymorphisme et affichage.
+    employe = Employe("Alice", 2000)
+    manager = Manager("Bob", 2500, 800)
+    dev_python = Developpeur("Charlie", 2200, "Python")
+    dev_java = Developpeur("David", 2200, "Java")
+    dev_autre = Developpeur("Emma", 1800, "C++")
 
-    # Création des objets
-    e = Employe("Alice", 2000)
-    m = Manager("Bob", 2500, 800)
-    d = Developpeur("Charlie", 2200, "Python")
+    # Constructeurs et attributs de chaque classe.
+    assert employe.nom == "Alice"
+    assert employe.salaire_base == 2000
 
-    # Test des salaires
-    assert e.salaire_total() == 2000
-    assert m.salaire_total() == 3300
-    assert d.salaire_total() == 2700
+    assert manager.nom == "Bob"
+    assert manager.salaire_base == 2500
+    assert manager.prime == 800
 
-    # Test de la technologie autre que Python
-    d2 = Developpeur("David", 2200, "Java")
-    assert d2.salaire_total() == 2500
+    assert dev_python.nom == "Charlie"
+    assert dev_python.salaire_base == 2200
+    assert dev_python.technologie == "Python"
+    assert dev_java.technologie == "Java"
 
-    # Test de l'affichage
-    assert str(e) == "Alice gagne 2000 €"
-    assert str(m) == "Bob gagne 3300 €"
-    assert str(d) == "Charlie gagne 2700 €"
+    # Heritage.
+    assert isinstance(manager, Employe)
+    assert isinstance(dev_python, Employe)
+    assert isinstance(dev_java, Employe)
 
-    # Affichage des résultats
-    for personne in [e, m, d]:
+    # Methode salaire_total() pour chaque comportement.
+    assert employe.salaire_total() == 2000
+    assert manager.salaire_total() == 3300
+    assert dev_python.salaire_total() == 2700
+    assert dev_java.salaire_total() == 2500
+    assert dev_autre.salaire_total() == 2100
+
+    # Methode __str__() pour chaque classe concrete.
+    assert str(employe) == "Alice gagne 2000 €"
+    assert str(manager) == "Bob gagne 3300 €"
+    assert str(dev_python) == "Charlie gagne 2700 €"
+    assert str(dev_java) == "David gagne 2500 €"
+
+    # Polymorphisme : meme appel sur des objets de classes differentes.
+    equipe = [employe, manager, dev_python, dev_java, dev_autre]
+    salaires_attendus = [2000, 3300, 2700, 2500, 2100]
+    assert [personne.salaire_total() for personne in equipe] == salaires_attendus
+
+    for personne in equipe:
         print(personne)
 
-    print("\nTous les tests de l'exercice 1 sont réussis.")
+    print("\nTous les tests automatises de l'exercice 1 sont reussis.")
