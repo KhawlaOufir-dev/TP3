@@ -1,3 +1,6 @@
+from contextlib import redirect_stdout
+from io import StringIO
+
 
 class Document:
     def __init__(self, titre, annee):
@@ -32,47 +35,62 @@ class Magazine(Document):
         )
 
 
-# Programme principal et tests
+def capturer_affichage(document):
+    """Retourne le texte produit par la methode afficher()."""
+    sortie = StringIO()
+    with redirect_stdout(sortie):
+        document.afficher()
+    return sortie.getvalue().strip()
+
+
 if __name__ == "__main__":
+    # Tests automatises integres : constructeurs, attributs, heritage,
+    # methodes afficher() et polymorphisme.
+    document = Document("Document general", 2020)
+    livre = Livre("1984", 1949, "George Orwell")
+    magazine = Magazine("Science & Vie", 2023, 456)
+    autre_livre = Livre("Le Petit Prince", 1943, "Antoine de Saint-Exupery")
 
-    # Création des objets
-    documents = [
-        Livre("1984", 1949, "George Orwell"),
-        Magazine("Science & Vie", 2023, 456),
-        Livre("Le Petit Prince", 1943, "Antoine de Saint-Exupéry")
-    ]
+    # Constructeurs et attributs de chaque classe.
+    assert document.titre == "Document general"
+    assert document.annee == 2020
 
-    # Tests des attributs
-    assert documents[0].titre == "1984"
-    assert documents[0].annee == 1949
-    assert documents[0].auteur == "George Orwell"
+    assert livre.titre == "1984"
+    assert livre.annee == 1949
+    assert livre.auteur == "George Orwell"
 
-    assert documents[1].titre == "Science & Vie"
-    assert documents[1].numero == 456
+    assert magazine.titre == "Science & Vie"
+    assert magazine.annee == 2023
+    assert magazine.numero == 456
 
-    assert documents[2].titre == "Le Petit Prince"
-    assert documents[2].auteur == "Antoine de Saint-Exupéry"
+    assert autre_livre.titre == "Le Petit Prince"
+    assert autre_livre.annee == 1943
+    assert autre_livre.auteur == "Antoine de Saint-Exupery"
 
-    # Test du polymorphisme et des méthodes afficher()
-    import io
-    from contextlib import redirect_stdout
+    # Heritage.
+    assert isinstance(livre, Document)
+    assert isinstance(magazine, Document)
+    assert isinstance(autre_livre, Document)
 
-    resultats_attendus = [
+    # Verification exacte de la methode afficher() de chaque classe.
+    assert capturer_affichage(document) == "Document general (2020)"
+    assert capturer_affichage(livre) == "Livre: 1984 par George Orwell (1949)"
+    assert capturer_affichage(magazine) == "Magazine: Science & Vie No. 456 (2023)"
+    assert capturer_affichage(autre_livre) == (
+        "Livre: Le Petit Prince par Antoine de Saint-Exupery (1943)"
+    )
+
+    # Polymorphisme : chaque objet utilise sa propre version d'afficher().
+    documents = [document, livre, magazine, autre_livre]
+    affichages_attendus = [
+        "Document general (2020)",
         "Livre: 1984 par George Orwell (1949)",
         "Magazine: Science & Vie No. 456 (2023)",
-        "Livre: Le Petit Prince par Antoine de Saint-Exupéry (1943)"
+        "Livre: Le Petit Prince par Antoine de Saint-Exupery (1943)",
     ]
+    assert [capturer_affichage(doc) for doc in documents] == affichages_attendus
 
-    for document, resultat in zip(documents, resultats_attendus):
-        sortie = io.StringIO()
+    for doc in documents:
+        doc.afficher()
 
-        with redirect_stdout(sortie):
-            document.afficher()
-
-        assert sortie.getvalue().strip() == resultat
-
-    # Affichage des documents
-    for document in documents:
-        document.afficher()
-
-    print("\nTous les tests de l'exercice 2 sont réussis.")
+    print("\nTous les tests automatises de l'exercice 2 sont reussis.")
