@@ -32,18 +32,28 @@ class Developpeur(Employe):
 
 # Programme principal et tests
 if __name__ == "__main__":
+
+    # Création des objets
     e = Employe("Alice", 2000)
     m = Manager("Bob", 2500, 800)
     d = Developpeur("Charlie", 2200, "Python")
 
-    personnes = [e, m, d]
-
-    for personne in personnes:
-        print(personne)
-
-    # Vérification automatique des résultats
+    # Test des salaires
     assert e.salaire_total() == 2000
     assert m.salaire_total() == 3300
     assert d.salaire_total() == 2700
+
+    # Test de la technologie autre que Python
+    d2 = Developpeur("David", 2200, "Java")
+    assert d2.salaire_total() == 2500
+
+    # Test de l'affichage
+    assert str(e) == "Alice gagne 2000 €"
+    assert str(m) == "Bob gagne 3300 €"
+    assert str(d) == "Charlie gagne 2700 €"
+
+    # Affichage des résultats
+    for personne in [e, m, d]:
+        print(personne)
 
     print("\nTous les tests de l'exercice 1 sont réussis.")
