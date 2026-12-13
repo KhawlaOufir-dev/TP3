@@ -69,6 +69,25 @@ if __name__ == "__main__":
     assert str(dev_python) == "Charlie gagne 2700 €"
     assert str(dev_java) == "David gagne 2500 €"
 
+    # Cas limites : salaire nul, prime nulle/negative et technologie inconnue.
+    employe_sans_salaire = Employe("Zero", 0)
+    manager_sans_prime = Manager("Sans prime", 2000, 0)
+    manager_prime_negative = Manager("Prime negative", 2000, -200)
+    dev_technologie_inconnue = Developpeur("Autre", 1000, "Rust")
+    assert employe_sans_salaire.salaire_total() == 0
+    assert manager_sans_prime.salaire_total() == 2000
+    assert manager_prime_negative.salaire_total() == 1800
+    assert dev_technologie_inconnue.salaire_total() == 1300
+    assert Developpeur("Minuscule", 1000, "python").salaire_total() == 1300
+
+    # Capture exacte du flux standard, y compris le retour a la ligne.
+    from contextlib import redirect_stdout
+    from io import StringIO
+    sortie = StringIO()
+    with redirect_stdout(sortie):
+        print(employe)
+    assert sortie.getvalue() == "Alice gagne 2000 €\\n"
+
     # Polymorphisme : meme appel sur des objets de classes differentes.
     equipe = [employe, manager, dev_python, dev_java, dev_autre]
     salaires_attendus = [2000, 3300, 2700, 2500, 2100]
