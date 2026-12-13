@@ -32,13 +32,27 @@ class Magazine(Document):
         )
 
 
-# Programme principal
+# Programme principal et tests
 if __name__ == "__main__":
-    docs = [
+
+    documents = [
         Livre("1984", 1949, "George Orwell"),
         Magazine("Science & Vie", 2023, 456),
-        Livre("Le Petit Prince", 1943, "Antoine de Saint-Exupéry")
+        Livre(
+            "Le Petit Prince",
+            1943,
+            "Antoine de Saint-Exupéry"
+        )
     ]
 
-    for d in docs:
-        d.afficher()
+    # Affichage polymorphique
+    for document in documents:
+        document.afficher()
+
+    # Vérification des types et des attributs
+    assert len(documents) == 3
+    assert documents[0].auteur == "George Orwell"
+    assert documents[1].numero == 456
+    assert documents[2].titre == "Le Petit Prince"
+
+    print("\nTous les tests de l'exercice 2 sont réussis.")
