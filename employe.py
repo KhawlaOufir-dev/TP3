@@ -30,11 +30,20 @@ class Developpeur(Employe):
         return self.salaire_base + bonus
 
 
-# Programme principal
+# Programme principal et tests
 if __name__ == "__main__":
     e = Employe("Alice", 2000)
     m = Manager("Bob", 2500, 800)
     d = Developpeur("Charlie", 2200, "Python")
 
-    for personne in [e, m, d]:
+    personnes = [e, m, d]
+
+    for personne in personnes:
         print(personne)
+
+    # Vérification automatique des résultats
+    assert e.salaire_total() == 2000
+    assert m.salaire_total() == 3300
+    assert d.salaire_total() == 2700
+
+    print("\nTous les tests de l'exercice 1 sont réussis.")
