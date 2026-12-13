@@ -80,6 +80,23 @@ if __name__ == "__main__":
         "Livre: Le Petit Prince par Antoine de Saint-Exupery (1943)"
     )
 
+    # Cas limites : champs vides, annee nulle et numero nul.
+    # Aucune validation n'etant definie, ces valeurs sont conservees.
+    document_limite = Document("", 0)
+    livre_limite = Livre("", 0, "")
+    magazine_limite = Magazine("", 0, 0)
+    assert document_limite.titre == ""
+    assert document_limite.annee == 0
+    assert capturer_affichage(document_limite) == " (0)"
+    assert capturer_affichage(livre_limite) == "Livre:  par  (0)"
+    assert capturer_affichage(magazine_limite) == "Magazine:  No. 0 (0)"
+
+    # Capture exacte du flux standard avec le retour a la ligne.
+    sortie_brute = StringIO()
+    with redirect_stdout(sortie_brute):
+        document.afficher()
+    assert sortie_brute.getvalue() == "Document general (2020)\\n"
+
     # Polymorphisme : chaque objet utilise sa propre version d'afficher().
     documents = [document, livre, magazine, autre_livre]
     affichages_attendus = [
